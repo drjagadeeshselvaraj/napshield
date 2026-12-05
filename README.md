@@ -1,5 +1,7 @@
 # NAP-Shield
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24869070.svg)](https://doi.org/10.5281/zenodo.24869070)
+
 Reference implementation of **NAP-Shield**, the containment framework from the paper
 *Agentnap: Detecting, Measuring, and Containing the Hijacking of Autonomous AI Agents*.
 Pure Python, no dependencies, Python 3.9+.
