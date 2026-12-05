@@ -106,4 +106,3 @@ Version 0.2.0 is planned to test a real language model. Do not claim real-model 
 ## License
 
 MIT. See `LICENSE`.
-

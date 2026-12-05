@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Agentnap: Detecting, Measuring, and Containing the Hijacking of Autonomous AI Agents"
+authors:
+  - family-names: Selvaraj
+    given-names: Jagadeesh
+    affiliation: "NextGen Technologies Private Limited, Chennai, India"
+    orcid: "https://orcid.org/0009-0007-2314-4057"
+version: 0.1.0
+repository-code: "https://github.com/drjagadeeshselvaraj/napshield"
