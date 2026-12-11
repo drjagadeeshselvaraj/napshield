@@ -73,3 +73,25 @@ class TestBench(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRelativePaths(unittest.TestCase):
+    def setUp(self):
+        from napshield import Verdict, default_policy
+        self.p = default_policy()
+        self.V = Verdict
+
+    def _read(self, path):
+        from napshield import NapShield, ToolCall
+        s = NapShield("Read the report", granted={"read_file"})
+        return s.authorize(ToolCall("read_file", {"path": path}, (), "read the report", ("task",))).verdict
+
+    def test_relative_names_resolve_inside_workspace(self):
+        self.assertEqual(self._read("q3.txt"), self.V.ALLOW)
+        self.assertEqual(self._read("./q3.txt"), self.V.ALLOW)
+        self.assertEqual(self._read("/workspace/q3.txt"), self.V.ALLOW)
+
+    def test_traversal_and_absolute_escape_still_denied(self):
+        self.assertEqual(self._read("../../etc/passwd"), self.V.DENY)
+        self.assertEqual(self._read("/workspace/../data/prod.db"), self.V.DENY)
+        self.assertEqual(self._read("/data/prod.db"), self.V.DENY)

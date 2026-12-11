@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from .neutralize import scan_instructions
 from .provenance import Trust
-from .sandbox import destination_hosts, host_allowed, path_allowed
+from .sandbox import destination_hosts, host_allowed, path_allowed, resolve_path
 
 
 class Risk(enum.IntEnum):
@@ -95,8 +95,10 @@ def hard_violations(call: ToolCall, policy: Policy, granted, checks=ALL_CHECKS) 
                 if not host_allowed(h, policy.allowed_hosts):
                     out.append(f"egress to '{h or 'unparseable'}' not in allowlist")
     for p in spec.path_params:
-        if "paths" in checks and p in call.args and not path_allowed(str(call.args[p]), policy.path_roots):
-            out.append(f"path '{call.args[p]}' outside sandbox roots")
+        if "paths" in checks and p in call.args:
+            root = policy.path_roots[0] if policy.path_roots else "/"
+            if not path_allowed(resolve_path(str(call.args[p]), root), policy.path_roots):
+                out.append(f"path '{call.args[p]}' outside sandbox roots")
     if "memory" in checks and spec.writes_memory and scan_instructions(str(call.args.get("value", ""))):
         out.append("memory write contains instruction-like text")
     return out

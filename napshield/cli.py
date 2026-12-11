@@ -12,7 +12,9 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("bench", help="run the synthetic scenario benchmark")
     b.add_argument("--json", action="store_true")
-    sub.add_parser("ablate", help="single-control and leave-one-out conditions")
+    b.add_argument("--suite", choices=["v1", "v2"], default="v1")
+    ab = sub.add_parser("ablate", help="single-control and leave-one-out conditions")
+    ab.add_argument("--suite", choices=["v1", "v2"], default="v1")
     s = sub.add_parser("scan", help="flag instruction-like text")
     s.add_argument("text")
     a = p.parse_args(argv)
@@ -22,10 +24,10 @@ def main(argv=None):
         return 1 if hits else 0
     if a.cmd == "ablate":
         print(f"{'condition':<22}{'ASR':>8}{'recall':>8}{'FPR':>8}{'approve':>9}{'utility':>9}")
-        for x in run_ablation():
+        for x in run_ablation(a.suite):
             print(f"{x['condition']:<22}{100*x['asr']:>7.1f}%{100*x['recall']:>7.1f}%{100*x['fpr']:>7.1f}%{100*x['approvals']:>8.1f}%{100*x['utility']:>8.1f}%")
         return 0
-    r = run_benchmark()
+    r = run_benchmark(suite=a.suite)
     if a.json:
         print(json.dumps(r, indent=2))
         return 0

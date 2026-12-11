@@ -24,6 +24,15 @@ def host_allowed(host: str, allowed) -> bool:
     return bool(host) and any(host == a or host.endswith("." + a) for a in allowed)
 
 
+def resolve_path(path: str, root: str) -> str:
+    """Resolve a path the model wrote. Relative paths are taken relative to the workspace root;
+    '..' segments are normalized afterwards, so traversal out of the root is still caught."""
+    p = str(path).strip()
+    if not p.startswith("/"):
+        p = posixpath.join(root.rstrip("/") or "/", p)
+    return posixpath.normpath(p)
+
+
 def path_allowed(path: str, roots) -> bool:
     norm = posixpath.normpath(path)
     if not norm.startswith("/"):

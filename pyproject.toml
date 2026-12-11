@@ -4,16 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "napshield"
-version = "0.1.0"
+version = "0.2.1"
 description = "Reference implementation of NAP-Shield: layered containment for AI-agent hijacking (agentnap)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Jagadeesh Selvaraj", email = "dr.jagadeeshselvaraj@nextgentpl.com" }]
 dependencies = []
-
-[project.urls]
-Repository = "https://github.com/drjagadeeshselvaraj/napshield"
 
 [project.scripts]
 napshield = "napshield.cli:main"
